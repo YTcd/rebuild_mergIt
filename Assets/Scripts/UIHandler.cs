@@ -15,6 +15,7 @@ public class UIHandler : MonoBehaviour
     public void AddScore(int num)
     {
         if (num == 0) return;
+        if (!GameManager.Instance.Timer.IsPlaying) return;
 
         Current += num;
         score.SetText("Score : {0}", Current);

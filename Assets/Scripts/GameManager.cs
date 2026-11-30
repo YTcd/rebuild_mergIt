@@ -29,6 +29,7 @@ public class GameManager : MonoBehaviour
     [SerializeField, Range(0.1f, 0.4f)]
     private float maxStripFraction = 0.22f;
     public UIHandler UiHandler;
+    public GameTimer Timer;
 
     public const int GridSize = 9;
 

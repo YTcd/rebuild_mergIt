@@ -51,6 +51,8 @@ public class DraggerInputHandler : MonoBehaviour
 
     private void OnDragStart(InputAction.CallbackContext ctx)
     {
+        if (!GameManager.Instance.Timer.IsPlaying) return;
+
         Vector2 inputVec = mouseEvent.ReadValue<Vector2>();
         Vector3 worldPos = mainCamera.ScreenToWorldPoint(new Vector3(inputVec.x, inputVec.y, cameraDepth));
 
