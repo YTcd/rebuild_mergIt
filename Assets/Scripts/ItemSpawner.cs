@@ -9,17 +9,26 @@ public class ItemSpawner : MonoBehaviour
     private PoolingManager poolingManager;
     [SerializeField]
     private int[] levelThresholds = { 100, 500 };
+    [SerializeField]
+    private RectTransform spawnButton;
     private Vector2Int[] emptyCells;
+    private Coroutine shakeRoutine;
+    private Vector2 buttonOriginPos;
 
     void Awake()
     {
         emptyCells = new Vector2Int[GameManager.GridSize * GameManager.GridSize];
+        buttonOriginPos = spawnButton.anchoredPosition;
     }
 
     public void GenerateIcon()
     {
         Vector2Int validPos = GetEmptyGrid();
-        if (validPos.x == -1) return;
+        if (validPos.x == -1)
+        {
+            ShakeButton();
+            return;
+        }
         Icon item = poolingManager.ItemPool.Get();
         item.transform.SetParent(iconContainer.transform);
         GridHandler.Instance.StoreItem(validPos, item.gameObject);
@@ -33,6 +42,32 @@ public class ItemSpawner : MonoBehaviour
         yield return effect.PlayAndWait(GridHandler.Instance.GetPosition(validPos));
         item.Init(validPos, GetSpawnLevel());
         item.SetReady(true);
+    }
+
+    private void ShakeButton()
+    {
+        if (shakeRoutine != null) StopCoroutine(shakeRoutine);
+        shakeRoutine = StartCoroutine(ShakeRoutine());
+    }
+
+    private IEnumerator ShakeRoutine()
+    {
+        const float duration = 0.3f;
+        const float strength = 10f;
+        const float frequency = 40f;
+
+        float elapsed = 0f;
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+            float damping = 1f - elapsed / duration;
+            float offsetX = Mathf.Sin(elapsed * frequency) * strength * damping;
+            spawnButton.anchoredPosition = buttonOriginPos + new Vector2(offsetX, 0f);
+            yield return null;
+        }
+
+        spawnButton.anchoredPosition = buttonOriginPos;
+        shakeRoutine = null;
     }
 
     private int GetSpawnLevel()

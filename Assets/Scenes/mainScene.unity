@@ -226,6 +226,7 @@ MonoBehaviour:
   iconContainer: {fileID: 866091454}
   poolingManager: {fileID: 1272742239}
   levelThresholds: 64000000f4010000
+  spawnButton: {fileID: 2083245077}
 --- !u!4 &326264741
 Transform:
   m_ObjectHideFlags: 0
