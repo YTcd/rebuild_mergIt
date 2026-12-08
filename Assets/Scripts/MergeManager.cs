@@ -1,4 +1,5 @@
 using System.Collections;
+using DG.Tweening;
 using UnityEngine;
 
 public class MergeManager : MonoBehaviour
@@ -17,6 +18,12 @@ public class MergeManager : MonoBehaviour
             return instance;
         }
     }
+
+    private const float ComboWindow = 2f;
+    private const int MaxCombo = 5;
+
+    private int combo;
+    private float lastMergeTime = float.NegativeInfinity;
 
     void Awake()
     {
@@ -41,18 +48,10 @@ public class MergeManager : MonoBehaviour
         Icon storedItemIcon = storedItem.GetComponent<Icon>();
         storedItemIcon.IsBusy = true;
 
-        Vector3 startPos = draggedItem.transform.position;
         Vector3 targetPos = storedItem.transform.position;
 
-        float elapsed = 0f;
-        while (elapsed < duration)
-        {
-            elapsed += Time.deltaTime;
-            draggedItem.transform.position = Vector3.Lerp(startPos, targetPos, elapsed / duration);
-            yield return null;
-        }
-
-        draggedItem.transform.position = targetPos;
+        draggedItem.transform.DOKill();
+        yield return draggedItem.transform.DOMove(targetPos, duration).SetEase(Ease.OutBack).WaitForCompletion();
 
         Icon draggedIcon = draggedItem.GetComponent<Icon>();
         PoolingManager.Instance.ItemPool.Release(draggedIcon);
@@ -61,8 +60,28 @@ public class MergeManager : MonoBehaviour
         FusionEffect effect = PoolingManager.Instance.EffectPool.Get();
         yield return StartCoroutine(effect.PlayAndWait(targetPos));
 
-        GameManager.Instance.UiHandler.AddScore(storedItemIcon.GetScore());
+        int combo = RegisterCombo();
+        int score = storedItemIcon.GetScore() * combo;
+        GameManager.Instance.UiHandler.AddScore(score);
         storedItemIcon.SetVisible(true);
         storedItemIcon.UpgradeItem();
+        storedItemIcon.PlayPunch();
+
+        FloatingText.Show(targetPos, combo > 1 ? $"+{score}\nCombo x{combo}" : $"+{score}");
+        AudioManager.Instance.PlaySfx(Sfx.Merge);
+
+        if (storedItemIcon.GetSpriteIndex() == 4)
+        {
+            GameManager.Instance.ShakeCamera();
+            ParticleBurst.Play(targetPos, storedItem.GetComponent<SpriteRenderer>().sprite);
+        }
+    }
+
+    // 직전 합성 후 ComboWindow 초 안에 합성하면 콤보가 오른다. 콤보 수가 곧 점수 배율이다.
+    private int RegisterCombo()
+    {
+        combo = Time.time - lastMergeTime <= ComboWindow ? Mathf.Min(combo + 1, MaxCombo) : 1;
+        lastMergeTime = Time.time;
+        return combo;
     }
 }

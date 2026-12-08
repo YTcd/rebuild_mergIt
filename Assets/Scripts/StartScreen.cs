@@ -20,5 +20,6 @@ public class StartScreen : MonoBehaviour
     {
         gameObject.SetActive(false);
         GameManager.Instance.Timer.StartTimer();
+        AudioManager.Instance.PlayBgm();
     }
 }

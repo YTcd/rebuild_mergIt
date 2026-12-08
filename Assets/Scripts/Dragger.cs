@@ -1,11 +1,10 @@
+using DG.Tweening;
 using UnityEngine;
 
 public class Dragger : MonoBehaviour
 {
     private SpriteRenderer spriteRenderer;
     private Icon iconScript;
-
-    private Vector3 originScale;
 
     public bool CanDrag => !iconScript.IsBusy;
 
@@ -22,14 +21,16 @@ public class Dragger : MonoBehaviour
 
     public void OnDragStart()
     {
+        transform.DOKill(true);
         spriteRenderer.sortingOrder = 3;
-        originScale = transform.localScale;
-        transform.localScale = originScale * 1.2f;
+        transform.localScale = iconScript.BaseScale * 1.2f;
+        GridHandler.Instance.HighlightMergeable(iconScript);
     }
 
     public void OnDragEnd()
     {
-        transform.localScale = originScale;
+        transform.localScale = iconScript.BaseScale;
+        GridHandler.Instance.ClearHighlight();
         iconScript.SnapToNearestCell();
     }
 
@@ -37,7 +38,10 @@ public class Dragger : MonoBehaviour
     {
         if (iconScript.GetSpriteIndex() != 4) return;
 
-        GameManager.Instance.UiHandler.AddScore(iconScript.GetScore());
+        int score = iconScript.GetScore();
+        GameManager.Instance.UiHandler.AddScore(score);
+        FloatingText.Show(transform.position, $"+{score}");
+        AudioManager.Instance.PlaySfx(Sfx.Convert);
         PoolingManager.Instance.ItemPool.Release(iconScript);
     }
 }

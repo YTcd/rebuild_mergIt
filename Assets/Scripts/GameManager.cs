@@ -1,3 +1,4 @@
+using DG.Tweening;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
@@ -106,6 +107,13 @@ public class GameManager : MonoBehaviour
 
         if (mergeButton != null)
             mergeButton.localScale = new Vector3(buttonScale, buttonScale, 1f);
+    }
+
+    public void ShakeCamera()
+    {
+        Transform cam = mainCamera.transform;
+        cam.DOComplete();
+        cam.DOShakePosition(0.35f, new Vector3(TileSpriteSize * 0.15f, TileSpriteSize * 0.15f, 0f), 20);
     }
 
     private void GenerateBoard()

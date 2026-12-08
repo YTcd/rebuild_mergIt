@@ -27,6 +27,9 @@ public class GameOverScreen : MonoBehaviour
 
         transform.SetAsLastSibling();
         gameObject.SetActive(true);
+
+        AudioManager.Instance.StopBgm();
+        AudioManager.Instance.PlaySfx(Sfx.GameOver);
     }
 
     // 씬을 다시 로드해 보드와 점수를 초기화하고, 시작 화면 없이 바로 플레이한다.

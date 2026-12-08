@@ -29,6 +29,7 @@ public class PoolingManager : MonoBehaviour
     private IObjectPool<Icon> itemPool;
     private IObjectPool<FusionEffect> effectPool;
     private IObjectPool<CreateEffect> createEffectPool;
+    private IObjectPool<FloatingText> floatingTextPool;
 
     public IObjectPool<Icon> ItemPool =>
         itemPool ??= new ObjectPool<Icon>(CreatePooledItem, OnTakeItemFromPool, OnReturnedItemToPool, OnDestroyPooledItem);
@@ -36,6 +37,8 @@ public class PoolingManager : MonoBehaviour
         effectPool ??= new ObjectPool<FusionEffect>(CreatePooledEffect, OnTakeEffectFromPool, OnReturnedEffectToPool, OnDestroyPooledEffect);
     public IObjectPool<CreateEffect> CreateEffectPool =>
         createEffectPool ??= new ObjectPool<CreateEffect>(CreatePooledCreateEffect, OnTakeCreateEffectFromPool, OnReturnedCreateEffectToPool, OnDestroyPooledCreateEffect);
+    public IObjectPool<FloatingText> FloatingTextPool =>
+        floatingTextPool ??= new ObjectPool<FloatingText>(CreatePooledFloatingText, OnTakeFloatingTextFromPool, OnReturnedFloatingTextToPool, OnDestroyPooledFloatingText);
 
 
     void Awake()
@@ -109,5 +112,25 @@ public class PoolingManager : MonoBehaviour
     private void OnDestroyPooledCreateEffect(CreateEffect pooledEffect)
     {
         Destroy(pooledEffect.gameObject);
+    }
+
+    private FloatingText CreatePooledFloatingText()
+    {
+        return new GameObject(nameof(FloatingText)).AddComponent<FloatingText>();
+    }
+
+    private void OnTakeFloatingTextFromPool(FloatingText floatingText)
+    {
+        floatingText.gameObject.SetActive(true);
+    }
+
+    private void OnReturnedFloatingTextToPool(FloatingText floatingText)
+    {
+        floatingText.gameObject.SetActive(false);
+    }
+
+    private void OnDestroyPooledFloatingText(FloatingText floatingText)
+    {
+        Destroy(floatingText.gameObject);
     }
 }

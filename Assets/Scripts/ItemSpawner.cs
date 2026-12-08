@@ -27,6 +27,7 @@ public class ItemSpawner : MonoBehaviour
         if (validPos.x == -1)
         {
             ShakeButton();
+            AudioManager.Instance.PlaySfx(Sfx.Fail);
             return;
         }
         Icon item = poolingManager.ItemPool.Get();
@@ -42,6 +43,8 @@ public class ItemSpawner : MonoBehaviour
         yield return effect.PlayAndWait(GridHandler.Instance.GetPosition(validPos));
         item.Init(validPos, GetSpawnLevel());
         item.SetReady(true);
+        item.PlayPopIn();
+        AudioManager.Instance.PlaySfx(Sfx.Spawn);
     }
 
     private void ShakeButton()
