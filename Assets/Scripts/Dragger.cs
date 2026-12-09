@@ -3,7 +3,6 @@ using UnityEngine;
 
 public class Dragger : MonoBehaviour
 {
-    private SpriteRenderer spriteRenderer;
     private Icon iconScript;
 
     public bool CanDrag => !iconScript.IsBusy;
@@ -11,7 +10,6 @@ public class Dragger : MonoBehaviour
     void Awake()
     {
         iconScript = GetComponent<Icon>();
-        spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
     public void OnDragged(Vector3 clampedPos)
@@ -22,7 +20,7 @@ public class Dragger : MonoBehaviour
     public void OnDragStart()
     {
         transform.DOKill(true);
-        spriteRenderer.sortingOrder = 3;
+        iconScript.SetSortingOrder(3);
         transform.localScale = iconScript.BaseScale * 1.2f;
         GridHandler.Instance.HighlightMergeable(iconScript);
     }

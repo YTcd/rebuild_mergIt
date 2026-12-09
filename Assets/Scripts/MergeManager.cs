@@ -56,14 +56,9 @@ public class MergeManager : MonoBehaviour
         Icon draggedIcon = draggedItem.GetComponent<Icon>();
         PoolingManager.Instance.ItemPool.Release(draggedIcon);
 
-        storedItemIcon.SetVisible(false);
-        FusionEffect effect = PoolingManager.Instance.EffectPool.Get();
-        yield return StartCoroutine(effect.PlayAndWait(targetPos));
-
         int combo = RegisterCombo();
         int score = storedItemIcon.GetScore() * combo;
         GameManager.Instance.UiHandler.AddScore(score);
-        storedItemIcon.SetVisible(true);
         storedItemIcon.UpgradeItem();
         storedItemIcon.PlayPunch();
 

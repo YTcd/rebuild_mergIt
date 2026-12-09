@@ -33,16 +33,7 @@ public class ItemSpawner : MonoBehaviour
         Icon item = poolingManager.ItemPool.Get();
         item.transform.SetParent(iconContainer.transform);
         GridHandler.Instance.StoreItem(validPos, item.gameObject);
-        item.SetReady(false);
-        StartCoroutine(SpawnRoutine(item, validPos));
-    }
-
-    private IEnumerator SpawnRoutine(Icon item, Vector2Int validPos)
-    {
-        CreateEffect effect = PoolingManager.Instance.CreateEffectPool.Get();
-        yield return effect.PlayAndWait(GridHandler.Instance.GetPosition(validPos));
         item.Init(validPos, GetSpawnLevel());
-        item.SetReady(true);
         item.PlayPopIn();
         AudioManager.Instance.PlaySfx(Sfx.Spawn);
     }

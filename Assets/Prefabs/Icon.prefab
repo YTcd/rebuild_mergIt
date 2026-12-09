@@ -82,7 +82,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 8915858129301355781, guid: 148c8bf9eb680a643b92e08fcda120c6, type: 3}
+  m_Sprite: {fileID: 21300000, guid: f351d02afce33e747b1a03a9760624d8, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -106,11 +106,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Icon
   iconSprites:
-  - {fileID: 8915858129301355781, guid: 148c8bf9eb680a643b92e08fcda120c6, type: 3}
-  - {fileID: 4591913763459182045, guid: 148c8bf9eb680a643b92e08fcda120c6, type: 3}
-  - {fileID: 2918908478424477003, guid: 148c8bf9eb680a643b92e08fcda120c6, type: 3}
-  - {fileID: 4927645399036467294, guid: 148c8bf9eb680a643b92e08fcda120c6, type: 3}
-  - {fileID: -17606480551474936, guid: 148c8bf9eb680a643b92e08fcda120c6, type: 3}
+  - {fileID: 21300000, guid: f351d02afce33e747b1a03a9760624d8, type: 3}
+  - {fileID: 21300000, guid: 90343f539930b1e4196af64accafefce, type: 3}
+  - {fileID: 21300000, guid: f7ba751bfd90cc142989d72c2c2cbf32, type: 3}
+  - {fileID: 21300000, guid: 6ab36f9aa8000514db86597662558a96, type: 3}
+  - {fileID: 21300000, guid: e098e5c62aba1ef4e8ea9fefe3939756, type: 3}
 --- !u!114 &1970013783860619490
 MonoBehaviour:
   m_ObjectHideFlags: 0

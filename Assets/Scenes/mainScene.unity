@@ -1121,8 +1121,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemPool
   iconPrefab: {fileID: 8962540437689299148, guid: 5ec3d2fcac341bd4f94b6064d5c5819d, type: 3}
-  fusionEffect: {fileID: 1767801058244850287, guid: 59a36cb3d45fa1d4ebe58c90f31938b6, type: 3}
-  createEffect: {fileID: 8334036195784110034, guid: 3de81f023189abb4cb4eb70b9d1ee305, type: 3}
 --- !u!4 &1272742240
 Transform:
   m_ObjectHideFlags: 0
@@ -1195,7 +1193,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 8915858129301355781, guid: 148c8bf9eb680a643b92e08fcda120c6, type: 3}
+  m_Sprite: {fileID: 21300000, guid: f351d02afce33e747b1a03a9760624d8, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

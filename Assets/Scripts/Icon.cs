@@ -1,4 +1,5 @@
 using DG.Tweening;
+using TMPro;
 using UnityEngine;
 
 public class Icon : MonoBehaviour
@@ -7,6 +8,8 @@ public class Icon : MonoBehaviour
     private Sprite[] iconSprites = new Sprite[5];
 
     private SpriteRenderer spriteRenderer;
+    private BoxCollider2D boxCollider;
+    private TextMeshPro levelText;
     private int spriteIndex;
     private Vector2Int gridIndex;
     private GridHandler gridHandler;
@@ -17,6 +20,8 @@ public class Icon : MonoBehaviour
     void Awake()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
+        boxCollider = GetComponent<BoxCollider2D>();
+        levelText = CreateLevelText();
         gridHandler = GridHandler.Instance;
     }
 
@@ -39,14 +44,42 @@ public class Icon : MonoBehaviour
         transform.position = coodPos;
 
 
-        spriteRenderer.sortingOrder = 1;
+        SetSortingOrder(1);
+        boxCollider.size = spriteRenderer.sprite.bounds.size;
         float spriteWorldSize = spriteRenderer.sprite.bounds.size.x;
         float scale = GameManager.Instance.TileSpriteSize / spriteWorldSize;
         BaseScale = new Vector3(scale, scale, 1f);
         transform.localScale = BaseScale;
+
+        Vector3 extents = spriteRenderer.sprite.bounds.extents;
+        levelText.transform.localScale = new Vector3(1f / scale, 1f / scale, 1f);
+        levelText.transform.localPosition = new Vector3(extents.x * 0.7f, -extents.y * 0.7f, 0f);
     }
 
-    // 생성 시 0 -> 1.1 -> 1 로 튀어나오는 연출
+    private TextMeshPro CreateLevelText()
+    {
+        float tileSize = GameManager.Instance.TileSpriteSize;
+
+        GameObject badge = new GameObject("LevelBadge");
+        badge.transform.SetParent(transform, false);
+
+        TextMeshPro text = badge.AddComponent<TextMeshPro>();
+        text.alignment = TextAlignmentOptions.Center;
+        text.textWrappingMode = TextWrappingModes.NoWrap;
+        text.fontSize = tileSize * 3f;
+        text.fontStyle = FontStyles.Bold;
+        text.outlineWidth = 0.25f;
+        text.outlineColor = Color.black;
+        text.rectTransform.sizeDelta = new Vector2(tileSize * 0.5f, tileSize * 0.5f);
+        return text;
+    }
+
+    public void SetSortingOrder(int order)
+    {
+        spriteRenderer.sortingOrder = order;
+        levelText.sortingOrder = order + 1;
+    }
+
     public void PlayPopIn()
     {
         transform.DOKill(true);
@@ -57,18 +90,11 @@ public class Icon : MonoBehaviour
             .SetTarget(transform);
     }
 
-    // 합성 완료 시 펀치 스케일 연출
     public void PlayPunch()
     {
         transform.DOKill(true);
         transform.localScale = BaseScale;
         transform.DOPunchScale(BaseScale * 0.3f, 0.3f, 6, 0.5f);
-    }
-
-    public void SetReady(bool ready)
-    {
-        IsBusy = !ready;
-        SetVisible(ready);
     }
 
     public void SetIconSprite(int index)
@@ -77,6 +103,7 @@ public class Icon : MonoBehaviour
 
         spriteIndex = index;
         spriteRenderer.sprite = iconSprites[index];
+        levelText.SetText((index + 1).ToString());
     }
 
     public int GetSpriteIndex()
@@ -130,7 +157,7 @@ public class Icon : MonoBehaviour
             }
         }
 
-        spriteRenderer.sortingOrder = 1;
+        SetSortingOrder(1);
         if (nearestIndex == gridIndex)
         {
             ReturnToOriginPos();
@@ -158,7 +185,6 @@ public class Icon : MonoBehaviour
 
     }
 
-    // 합성 불가 위치에 드롭하면 좌우로 흔들린 뒤 원래 칸으로 돌아간다.
     private void RejectDrop()
     {
         IsBusy = true;
@@ -181,5 +207,6 @@ public class Icon : MonoBehaviour
     public void SetVisible(bool visible)
     {
         spriteRenderer.enabled = visible;
+        levelText.enabled = visible;
     }
 }
