@@ -2,7 +2,7 @@ using DG.Tweening;
 using TMPro;
 using UnityEngine;
 
-public class Icon : MonoBehaviour
+public class Icon : MonoBehaviour, IMergeable
 {
     [SerializeField]
     private Sprite[] iconSprites = new Sprite[GameManager.MaxLevel + 1];
@@ -13,7 +13,7 @@ public class Icon : MonoBehaviour
     private int spriteIndex;
     private Vector2Int gridIndex;
     private GridHandler gridHandler;
-    public bool IsBusy;
+    public bool IsBusy { get; set; }
     public Vector3 BaseScale { get; private set; }
     private static readonly Color HighlightColor = new Color(1f, 0.85f, 0.3f);
 
@@ -28,7 +28,7 @@ public class Icon : MonoBehaviour
     void OnDisable()
     {
         transform.DOKill();
-        gridHandler.ReleaseItem(gridIndex);
+        gridHandler.Board.Clear(gridIndex);
     }
 
     public void Init(Vector2Int position, int itemLevel)
@@ -108,14 +108,13 @@ public class Icon : MonoBehaviour
 
     public bool IsMaxLevel => spriteIndex == GameManager.MaxLevel;
 
-    public int GetSpriteIndex()
-    {
-        return spriteIndex;
-    }
+    public int Level => spriteIndex;
+
+    public Sprite Sprite => spriteRenderer.sprite;
 
     public void PrepareMerge()
     {
-        gridHandler.ReleaseItem(gridIndex);
+        gridHandler.Board.Clear(gridIndex);
         gridIndex = new Vector2Int(-1, -1);
         IsBusy = true;
     }
@@ -160,29 +159,27 @@ public class Icon : MonoBehaviour
         }
 
         SetSortingOrder(1);
+        Icon target = gridHandler.Board.Get(nearestIndex);
         if (nearestIndex == gridIndex)
         {
             ReturnToOriginPos();
         }
-        else if (!gridHandler.HasItem(nearestIndex))
+        else if (target == null)
         {
-            gridHandler.ReleaseItem(gridIndex);
-            gridHandler.StoreItem(nearestIndex, gameObject);
+            gridHandler.Board.Clear(gridIndex);
+            gridHandler.Board.Set(nearestIndex, this);
             gridIndex = nearestIndex;
             transform.position = (Vector3)nearestPos;
             AudioManager.Instance.PlaySfx(Sfx.Drop);
         }
-        else if (gridHandler.GetItem(nearestIndex).GetComponent<Icon>().GetSpriteIndex() != spriteIndex
-        || IsMaxLevel || gridHandler.GetItem(nearestIndex).GetComponent<Icon>().IsBusy == true)
+        else if (!gridHandler.Board.CanMerge(this, target))
         {
             RejectDrop();
         }
         else
         {
-            gridHandler.ReleaseItem(gridIndex);
-            gridIndex = new Vector2Int(-1, -1);
-            IsBusy = true;
-            MergeManager.Instance.MergeItem(gameObject, nearestIndex);
+            PrepareMerge();
+            MergeManager.Instance.MergeItem(this, nearestIndex);
         }
 
     }

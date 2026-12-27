@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class ItemSpawner : MonoBehaviour
@@ -11,28 +12,28 @@ public class ItemSpawner : MonoBehaviour
     private int[] levelThresholds = { 100, 500 };
     [SerializeField]
     private RectTransform spawnButton;
-    private Vector2Int[] emptyCells;
+    private readonly List<Vector2Int> emptyCells = new List<Vector2Int>();
     private Coroutine shakeRoutine;
     private Vector2 buttonOriginPos;
 
     void Awake()
     {
-        emptyCells = new Vector2Int[GameManager.GridSize * GameManager.GridSize];
         buttonOriginPos = spawnButton.anchoredPosition;
     }
 
     public void GenerateIcon()
     {
-        Vector2Int validPos = GetEmptyGrid();
-        if (validPos.x == -1)
+        GridHandler.Instance.Board.CollectEmptyCells(emptyCells);
+        if (emptyCells.Count == 0)
         {
             ShakeButton();
             AudioManager.Instance.PlaySfx(Sfx.Fail);
             return;
         }
+        Vector2Int validPos = emptyCells[Random.Range(0, emptyCells.Count)];
         Icon item = poolingManager.ItemPool.Get();
         item.transform.SetParent(iconContainer.transform);
-        GridHandler.Instance.StoreItem(validPos, item.gameObject);
+        GridHandler.Instance.Board.Set(validPos, item);
         item.Init(validPos, GetSpawnLevel());
         item.PlayPopIn();
         AudioManager.Instance.PlaySfx(Sfx.Spawn);
@@ -72,27 +73,5 @@ public class ItemSpawner : MonoBehaviour
             if (score >= threshold) level++;
 
         return Mathf.Min(level, GameManager.MaxSpawnLevel);
-    }
-
-    private Vector2Int GetEmptyGrid()
-    {
-        int emptyCellsCount = 0;
-        for (int i = 0; i < GameManager.GridSize; i++)
-        {
-            for (int j = 0; j < GameManager.GridSize; j++)
-            {
-                Vector2Int newIndex = new Vector2Int(i, j);
-                if (GridHandler.Instance.HasItem(newIndex) == false)
-                {
-                    emptyCells[emptyCellsCount] = newIndex;
-                    emptyCellsCount++;
-                }
-            }
-        }
-
-        if (emptyCellsCount == 0) return new Vector2Int(-1, -1);
-
-        int randomIndex = Random.Range(0, emptyCellsCount);
-        return emptyCells[randomIndex];
     }
 }

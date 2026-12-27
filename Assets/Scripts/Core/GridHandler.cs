@@ -3,7 +3,8 @@ using UnityEngine;
 
 public class GridHandler : Singleton<GridHandler>
 {
-    private GameObject[,] cells = new GameObject[GameManager.GridSize, GameManager.GridSize];
+    public Board<Icon> Board { get; } = new Board<Icon>(GameManager.GridSize, GameManager.MaxLevel);
+
     private Vector2[,] gridPositions = new Vector2[GameManager.GridSize, GameManager.GridSize];
     private readonly List<Icon> highlighted = new List<Icon>();
 
@@ -15,21 +16,10 @@ public class GridHandler : Singleton<GridHandler>
     // 드래그 중인 아이콘과 합성 가능한(같은 레벨, 대기 중) 아이콘을 강조한다.
     public void HighlightMergeable(Icon dragged)
     {
-        if (dragged.IsMaxLevel) return;
-
-        for (int x = 0; x < GameManager.GridSize; x++)
+        foreach (Icon icon in Board.MergeCandidates(dragged))
         {
-            for (int y = 0; y < GameManager.GridSize; y++)
-            {
-                GameObject item = cells[x, y];
-                if (item == null || item == dragged.gameObject) continue;
-
-                Icon icon = item.GetComponent<Icon>();
-                if (icon.IsBusy || icon.GetSpriteIndex() != dragged.GetSpriteIndex()) continue;
-
-                icon.SetHighlight(true);
-                highlighted.Add(icon);
-            }
+            icon.SetHighlight(true);
+            highlighted.Add(icon);
         }
     }
 
@@ -43,33 +33,5 @@ public class GridHandler : Singleton<GridHandler>
     public Vector2 GetPosition(Vector2Int gridIndex)
     {
         return gridPositions[gridIndex.x, gridIndex.y];
-    }
-
-    public void StoreItem(Vector2Int gridIndex, GameObject item)
-    {
-        if (!IsValidIndex(gridIndex)) return;
-        cells[gridIndex.x, gridIndex.y] = item;
-    }
-
-    public void ReleaseItem(Vector2Int gridIndex)
-    {
-        if (!IsValidIndex(gridIndex)) return;
-        cells[gridIndex.x, gridIndex.y] = null;
-    }
-
-    public bool HasItem(Vector2Int gridIndex)
-    {
-        if (!IsValidIndex(gridIndex)) return false;
-        return cells[gridIndex.x, gridIndex.y] != null;
-    }
-
-    public GameObject GetItem(Vector2Int gridIndex)
-    {
-        return cells[gridIndex.x, gridIndex.y];
-    }
-
-    private bool IsValidIndex(Vector2Int gridIndex)
-    {
-        return gridIndex.x >= 0 && gridIndex.x < GameManager.GridSize && gridIndex.y >= 0 && gridIndex.y < GameManager.GridSize;
     }
 }

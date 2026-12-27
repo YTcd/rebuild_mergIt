@@ -11,40 +11,38 @@ public class MergeManager : Singleton<MergeManager>
     private float lastMergeTime = float.NegativeInfinity;
 
 
-    public void MergeItem(GameObject draggedItem, Vector2Int gridIndex)
+    public void MergeItem(Icon draggedItem, Vector2Int gridIndex)
     {
-        GameObject storedItem = GridHandler.Instance.GetItem(gridIndex);
+        Icon storedItem = GridHandler.Instance.Board.Get(gridIndex);
         StartCoroutine(DirectMerging(draggedItem, storedItem));
     }
 
-    private IEnumerator DirectMerging(GameObject draggedItem, GameObject storedItem)
+    private IEnumerator DirectMerging(Icon draggedItem, Icon storedItem)
     {
         const float duration = 0.2f;
 
-        Icon storedItemIcon = storedItem.GetComponent<Icon>();
-        storedItemIcon.IsBusy = true;
+        storedItem.IsBusy = true;
 
         Vector3 targetPos = storedItem.transform.position;
 
         draggedItem.transform.DOKill();
         yield return draggedItem.transform.DOMove(targetPos, duration).SetEase(Ease.OutBack).WaitForCompletion();
 
-        Icon draggedIcon = draggedItem.GetComponent<Icon>();
-        PoolingManager.Instance.ItemPool.Release(draggedIcon);
+        PoolingManager.Instance.ItemPool.Release(draggedItem);
 
         int combo = RegisterCombo();
-        int score = storedItemIcon.GetScore() * combo;
+        int score = storedItem.GetScore() * combo;
         GameManager.Instance.UiHandler.AddScore(score);
-        storedItemIcon.UpgradeItem();
-        storedItemIcon.PlayPunch();
+        storedItem.UpgradeItem();
+        storedItem.PlayPunch();
 
         FloatingText.Show(targetPos, combo > 1 ? $"+{score}\nCombo x{combo}" : $"+{score}");
         AudioManager.Instance.PlaySfx(Sfx.Merge);
 
-        if (storedItemIcon.IsMaxLevel)
+        if (storedItem.IsMaxLevel)
         {
             GameManager.Instance.ShakeCamera();
-            ParticleBurst.Play(targetPos, storedItem.GetComponent<SpriteRenderer>().sprite);
+            ParticleBurst.Play(targetPos, storedItem.Sprite);
         }
     }
 
