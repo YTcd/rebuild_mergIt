@@ -4,9 +4,6 @@ using UnityEngine;
 
 public class Icon : MonoBehaviour, IMergeable
 {
-    [SerializeField]
-    private Sprite[] iconSprites;
-
     private SpriteRenderer spriteRenderer;
     private BoxCollider2D boxCollider;
     private TextMeshPro levelText;
@@ -99,10 +96,11 @@ public class Icon : MonoBehaviour, IMergeable
 
     public void SetIconSprite(int index)
     {
-        if (index < 0 || index >= iconSprites.Length) return;
+        Sprite[] sprites = GameManager.Instance.Concept.ItemSprites;
+        if (index < 0 || index >= sprites.Length) return;
 
         spriteIndex = index;
-        spriteRenderer.sprite = iconSprites[index];
+        spriteRenderer.sprite = sprites[index];
         levelText.SetText((index + 1).ToString());
     }
 

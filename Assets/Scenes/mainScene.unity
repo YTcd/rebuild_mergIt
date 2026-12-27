@@ -1425,7 +1425,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   mainCamera: {fileID: 519420034}
-  tileSprite: {fileID: 1102526082827792319, guid: 69a7dd20c71a8dd47ba887df23cd00fd, type: 3}
   board: {fileID: 154805410}
   mergeButton: {fileID: 2040870995}
   buttonMargin: 24

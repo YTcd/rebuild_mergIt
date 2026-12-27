@@ -14,4 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   gridSize: 9
   maxLevel: 4
-  spawnLevelThresholds: 64000000f4010000
+  concepts:
+  - {fileID: 11400000, guid: 222d08d4f48c790bca5d8a879cd90ca5, type: 2}
+  - {fileID: 11400000, guid: b1a8edb742de425cfa1e85ff4651d6ed, type: 2}
+  - {fileID: 11400000, guid: f0da7cd9c09d10a75647b3845e70c95a, type: 2}

@@ -8,13 +8,12 @@ public class GameConfig : ScriptableObject
     private int gridSize = 9;
     [SerializeField, Min(1), Tooltip("최고 레벨 인덱스 (0부터). Icon 스프라이트 수 - 1")]
     private int maxLevel = 4;
-    [SerializeField, Tooltip("점수가 각 값 이상이면 생성 레벨이 1씩 오른다")]
-    private int[] spawnLevelThresholds = { 100, 500 };
+    [SerializeField, Tooltip("데모에서 순서대로 보여줄 컨셉. 마지막 다음은 처음으로 돌아간다")]
+    private ConceptData[] concepts;
 
     public int GridSize => gridSize;
     public int MaxLevel => maxLevel;
-    public int MaxSpawnLevel => maxLevel - 1;
-    public int[] SpawnLevelThresholds => spawnLevelThresholds;
+    public ConceptData[] Concepts => concepts;
 
     private static GameConfig current;
     public static GameConfig Current

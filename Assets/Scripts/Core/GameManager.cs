@@ -7,8 +7,6 @@ public class GameManager : Singleton<GameManager>
     [SerializeField]
     private Camera mainCamera;
     [SerializeField]
-    private Sprite tileSprite;
-    [SerializeField]
     private GameObject board;
     [SerializeField]
     private RectTransform mergeButton;
@@ -23,6 +21,14 @@ public class GameManager : Singleton<GameManager>
     public float TileSpriteSize = 74f;
     public Rect BoardBounds;
 
+    private SpriteRenderer[,] floorTiles;
+    private SpriteRenderer background;
+    private SpriteRenderer frame;
+
+    private int conceptIndex;
+    public ConceptData Concept => GameConfig.Current.Concepts[conceptIndex];
+    public event Action<ConceptData> ConceptChanged;
+
     private readonly GameStateMachine stateMachine = new GameStateMachine();
     public GameState State => stateMachine.State;
     public bool IsPlaying => State == GameState.Playing;
@@ -34,8 +40,9 @@ public class GameManager : Singleton<GameManager>
     protected override void OnAwake()
     {
         boardSize = TileSpriteSize * GameConfig.Current.GridSize;
-        Fit();
         GenerateBoard();
+        ApplyConcept();
+        Fit();
         MergeManager.Instance.Merged += (_, score) => AddScore(score);
     }
 
@@ -102,6 +109,8 @@ public class GameManager : Singleton<GameManager>
 
         if (mergeButton != null)
             mergeButton.localScale = new Vector3(buttonScale, buttonScale, 1f);
+
+        FitBackground();
     }
 
     public void ShakeCamera()
@@ -111,32 +120,83 @@ public class GameManager : Singleton<GameManager>
         cam.DOShakePosition(0.35f, new Vector3(TileSpriteSize * 0.15f, TileSpriteSize * 0.15f, 0f), 20);
     }
 
+    // 바닥 타일, 배경, 보드 프레임 오브젝트를 만든다. 스프라이트는 ApplyConcept에서 입힌다.
     private void GenerateBoard()
     {
         int gridSize = GameConfig.Current.GridSize;
-        float spriteWorldSize = tileSprite.bounds.size.x;
-        float scale = TileSpriteSize / spriteWorldSize;
         float offset = (gridSize - 1) / 2f;
 
         float halfBoardSize = boardSize / 2f;
         BoardBounds = new Rect(-halfBoardSize, -halfBoardSize, boardSize, boardSize);
 
+        floorTiles = new SpriteRenderer[gridSize, gridSize];
         for (int x = 0; x < gridSize; x++)
         {
             for (int y = 0; y < gridSize; y++)
             {
                 Vector2 pos = new Vector2((x - offset) * TileSpriteSize, (y - offset) * TileSpriteSize);
                 GridHandler.Instance.SetPosition(x, y, pos);
-
-                GameObject tile = new GameObject($"Tile_{x}_{y}");
-                tile.transform.SetParent(board.transform);
-                tile.transform.position = pos;
-                tile.transform.localScale = new Vector3(scale, scale, 1f);
-
-                SpriteRenderer sr = tile.AddComponent<SpriteRenderer>();
-                sr.sprite = tileSprite;
-                sr.sortingOrder = 0;
+                floorTiles[x, y] = CreateRenderer($"Tile_{x}_{y}", pos, 0);
             }
         }
+
+        background = CreateRenderer("Background", Vector2.zero, -10);
+        frame = CreateRenderer("BoardFrame", Vector2.zero, -1);
+        frame.drawMode = SpriteDrawMode.Sliced;
+    }
+
+    private SpriteRenderer CreateRenderer(string name, Vector2 position, int sortingOrder)
+    {
+        GameObject go = new GameObject(name);
+        go.transform.SetParent(board.transform);
+        go.transform.position = position;
+        SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
+        sr.sortingOrder = sortingOrder;
+        return sr;
+    }
+
+    // 현재 컨셉의 바닥, 배경, 프레임을 입힌다. 선택 항목이 비어 있으면 숨긴다.
+    private void ApplyConcept()
+    {
+        ConceptData concept = Concept;
+
+        foreach (SpriteRenderer tile in floorTiles)
+        {
+            tile.sprite = concept.Floor;
+            tile.transform.localScale = Vector3.one * (TileSpriteSize / concept.Floor.bounds.size.x);
+        }
+
+        background.sprite = concept.Background;
+        background.enabled = concept.Background != null;
+        FitBackground();
+
+        frame.sprite = concept.BoardFrame;
+        frame.enabled = concept.BoardFrame != null;
+        if (frame.enabled)
+            frame.size = Vector2.one * boardSize * 1.08f;
+
+        ConceptChanged?.Invoke(concept);
+    }
+
+    // 다음 컨셉으로 넘어간다. 마지막 다음은 첫 컨셉이다.
+    public void NextConcept()
+    {
+        conceptIndex = (conceptIndex + 1) % GameConfig.Current.Concepts.Length;
+        ApplyConcept();
+    }
+
+    // 배경이 카메라 화면 전체를 덮도록 위치와 크기를 맞춘다.
+    private void FitBackground()
+    {
+        if (background == null || background.sprite == null) return;
+
+        float viewHeight = mainCamera.orthographicSize * 2f;
+        float viewWidth = viewHeight * mainCamera.aspect;
+        Vector2 spriteSize = background.sprite.bounds.size;
+        float scale = Mathf.Max(viewWidth / spriteSize.x, viewHeight / spriteSize.y);
+
+        Vector3 camPos = mainCamera.transform.position;
+        background.transform.position = new Vector3(camPos.x, camPos.y, 0f);
+        background.transform.localScale = new Vector3(scale, scale, 1f);
     }
 }

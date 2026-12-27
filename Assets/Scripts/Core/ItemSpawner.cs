@@ -32,7 +32,7 @@ public class ItemSpawner : MonoBehaviour
         Icon item = poolingManager.ItemPool.Get();
         item.transform.SetParent(iconContainer.transform);
         GridHandler.Instance.Board.Set(validPos, item);
-        item.Init(validPos, GetSpawnLevel());
+        item.Init(validPos, GameManager.Instance.Concept.SpawnLevel);
         item.PlayPopIn();
         AudioManager.Instance.PlaySfx(Sfx.Spawn);
     }
@@ -61,15 +61,5 @@ public class ItemSpawner : MonoBehaviour
 
         spawnButton.anchoredPosition = buttonOriginPos;
         shakeRoutine = null;
-    }
-
-    private int GetSpawnLevel()
-    {
-        int score = GameManager.Instance.Score;
-        int level = 0;
-        foreach (int threshold in GameConfig.Current.SpawnLevelThresholds)
-            if (score >= threshold) level++;
-
-        return Mathf.Min(level, GameConfig.Current.MaxSpawnLevel);
     }
 }

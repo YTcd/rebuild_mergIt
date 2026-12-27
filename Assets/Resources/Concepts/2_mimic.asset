@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d25223865b988ba167f7d9f35a794d0a, type: 3}
+  m_Name: 2_mimic
+  m_EditorClassIdentifier: 
+  displayName: Mimic
+  itemSprites:
+  - {fileID: 21300000, guid: 12ad9ab72619faf458c45b653c879898, type: 3}
+  - {fileID: 21300000, guid: 7b4de160226f8ef40bbc675bf0ea4a13, type: 3}
+  - {fileID: 21300000, guid: 47110ae44cb80d74eaf3fdd12879c9bb, type: 3}
+  - {fileID: 21300000, guid: d7a75abc3e9c4414e80709391820e5bb, type: 3}
+  - {fileID: 21300000, guid: e8992a319158cde448cf774e9152a974, type: 3}
+  floor: {fileID: 1102526082827792319, guid: 69a7dd20c71a8dd47ba887df23cd00fd, type: 3}
+  background: {fileID: 0}
+  goalTile: {fileID: 0}
+  boardFrame: {fileID: 0}
+  accent: {r: 0.8, g: 0.45, b: 0.95, a: 1}
+  spawnLevel: 0
+  goals:
+  - cell: {x: 2, y: 6}
+    level: 1
+  - cell: {x: 6, y: 6}
+    level: 2
+  - cell: {x: 4, y: 2}
+    level: 2
