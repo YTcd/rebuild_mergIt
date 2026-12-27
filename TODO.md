@@ -58,18 +58,18 @@
 ## 5. 코드 구조 개선
 - [ ] `ItemData` ScriptableObject (스프라이트, 점수, 레벨)
 - [ ] `GameConfig` ScriptableObject (그리드 크기, 생성 임계값, 최대 레벨)
-- [ ] 매직넘버 제거 (최대 레벨 `4`: `AutoMerger`, `Dragger`, `Icon` / 생성 레벨 상한 `3`: `ItemSpawner`)
-- [ ] 게임 상태 머신 (Title / Playing / Paused / GameOver)
-- [ ] 이벤트 기반으로 전환 (`OnScoreChanged`, `OnMerged`, `OnSpawned`). `GameManager.Instance.UiHandler.AddScore` 직접 호출 제거
-- [ ] 제네릭 `Singleton<T>`로 싱글톤 보일러플레이트 통합 (GameManager, GridHandler, MergeManager, PoolingManager)
-- [ ] 그리드에 `GameObject` 대신 `Icon` 저장 (`GetComponent<Icon>()` 반복 호출 제거)
-- [ ] 그리드 로직(빈칸 탐색, 합성 가능 쌍 탐색, 게임오버 판정)을 순수 C# 클래스로 분리
-- [ ] EditMode 테스트 작성 (test-framework 패키지 설치되어 있음)
-- [ ] 폴더 정리: `Scripts/Core`, `Scripts/UI`, `Scripts/Effects`
-- [ ] `Assets/_Recovery/` 삭제 (크래시 복구 씬)
-- [ ] 사용하지 않는 `Mover.cs` 삭제
-- [ ] 사용하지 않는 `TextMesh Pro/Examples & Extras` 삭제
-- [ ] 사용하지 않는 패키지 정리 (visualscripting, multiplayer.center, collab-proxy 등)
+- [x] 매직넘버 제거 (최대 레벨 `4`: `AutoMerger`, `Dragger`, `Icon` / 생성 레벨 상한 `3`: `ItemSpawner`) (`GameManager.MaxLevel` / `MaxSpawnLevel`, `Icon.IsMaxLevel`)
+- [x] 게임 상태 머신 (Title / Playing / Paused / GameOver) (`GameStateMachine`, 허용 전이만 수행. Paused는 상태만 있고 UI는 4번 일시정지 메뉴에서)
+- [x] 이벤트 기반으로 전환 (`OnScoreChanged`, `OnMerged`, `OnSpawned`). `GameManager.Instance.UiHandler.AddScore` 직접 호출 제거 (`ScoreChanged`, `Merged` 적용. `OnSpawned`는 구독자가 없어 보류)
+- [x] 제네릭 `Singleton<T>`로 싱글톤 보일러플레이트 통합 (GameManager, GridHandler, MergeManager, PoolingManager) (AudioManager 포함)
+- [x] 그리드에 `GameObject` 대신 `Icon` 저장 (`GetComponent<Icon>()` 반복 호출 제거)
+- [x] 그리드 로직(빈칸 탐색, 합성 가능 쌍 탐색, 게임오버 판정)을 순수 C# 클래스로 분리 (`Board<T>`, `Mergit.Logic` 어셈블리. 게임오버 판정은 현재 규칙상 발생하지 않아 제외)
+- [x] EditMode 테스트 작성 (test-framework 패키지 설치되어 있음) (`Assets/Tests/EditMode`, 19개)
+- [x] 폴더 정리: `Scripts/Core`, `Scripts/UI`, `Scripts/Effects`
+- [x] `Assets/_Recovery/` 삭제 (크래시 복구 씬)
+- [x] 사용하지 않는 `Mover.cs` 삭제
+- [x] 사용하지 않는 `TextMesh Pro/Examples & Extras` 삭제
+- [x] 사용하지 않는 패키지 정리 (visualscripting, multiplayer.center, collab-proxy 등) (명시된 3개만 제거)
 
 ## 6. 메타 요소 (여유가 있을 때)
 - [ ] 보드 상태 JSON 저장 / 이어하기
@@ -81,6 +81,38 @@
 
 ## 7. 포트폴리오 마감
 - [ ] README에 플레이 GIF와 스크린샷 추가
-- [ ] README에 아키텍처 다이어그램 추가
-- [ ] 기술적 의사결정 정리 (오브젝트 풀, 해상도 대응, 입력 처리 등)
+- [x] README에 아키텍처 다이어그램 추가 (mermaid)
+- [x] 기술적 의사결정 정리 (오브젝트 풀, 해상도 대응, 입력 처리 등) (README)
 - [ ] GitHub Actions(GameCI)로 WebGL 자동 빌드 및 배포 (수동으로 빌드 결과물을 커밋하는 방식 대체)
+
+---
+
+## 보류 (확인 필요)
+
+자동 진행(2026-12-27, 브랜치 `todo-autorun`)에서 건너뛴 항목과 이유. 위 체크리스트의 미완료 항목과 같다.
+
+### 기획·디자인 결정이 필요
+- 1번 생성 쿨다운 / 에너지 제한, 목표 점수 / 레벨업 연출: 규칙과 수치를 정해야 함
+- 3-1번 전체 (컨셉 세트, 컨셉·스테이지 데이터, 클리어 조건, 스테이지 선택): 스테이지 규칙과 진행 구조를 정해야 함
+- 5번 `ItemData` / `GameConfig` ScriptableObject: 3-1번 컨셉 데이터 구조(컨셉이 레벨별 아이템을 갖는 형태)와 함께 정해야 함. 에셋 생성과 인스펙터 연결도 에디터 작업
+- 5번 `OnSpawned` 이벤트: 지금은 구독할 곳이 없음. 튜토리얼이나 미션을 만들 때 추가
+- 6번 특수 아이템, 일일 미션, 업적: 규칙 설계 필요
+
+### 아트·사운드 에셋이 필요
+- 2번 BGM: `Assets/Resources/Audio/bgm` 클립만 넣으면 재생됨
+- 3번 레벨 수 확장, 배경, 보드 프레임, 9-slice 버튼, 한글 TMP 폰트, UI 톤 통일
+
+### 씬 UI 배치가 필요 (에디터에서 레이아웃 확인)
+- 4번 전체 (타이틀, 설정, 일시정지, 도감, 튜토리얼, 화면 전환 페이드). 일시정지는 `GameManager.ChangeState(GameState.Paused)`가 이미 동작함
+- 6번 보드 저장 / 이어하기: 이어하기 버튼 위치와 저장 시점 결정 필요
+
+### 외부 설정이 필요
+- 6번 리더보드: 백엔드 선택
+- 7번 GameCI: Unity 라이선스 secrets 등록, GitHub Pages 배포 방식 변경(현재 `docs/` 커밋 방식) 결정 필요
+
+### 이 환경에서 만들 수 없음
+- 7번 플레이 GIF와 스크린샷: headless 브라우저의 GPU가 URP 셰이더를 지원하지 않아 화면이 그려지지 않음. 실제 브라우저에서 캡처 필요
+
+### 참고
+- 씬의 `GameManager`에 삭제된 필드(`UiHandler`, `Timer`)의 직렬화 값이 남아 있음. 동작에는 영향 없고 씬을 한 번 저장하면 정리됨
+- 에디터에서 동작 확인 필요: 이번 변경은 컴파일과 EditMode 테스트로만 검증함 (플레이 테스트는 하지 않음)
