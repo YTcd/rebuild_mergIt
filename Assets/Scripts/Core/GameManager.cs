@@ -27,7 +27,6 @@ public class GameManager : Singleton<GameManager>
 
     private int conceptIndex;
     public ConceptData Concept => GameConfig.Current.Concepts[conceptIndex];
-    public event Action<ConceptData> ConceptChanged;
 
     private readonly GameStateMachine stateMachine = new GameStateMachine();
     public GameState State => stateMachine.State;
@@ -174,7 +173,7 @@ public class GameManager : Singleton<GameManager>
         if (frame.enabled)
             frame.size = Vector2.one * boardSize * 1.08f;
 
-        ConceptChanged?.Invoke(concept);
+        GoalManager.Instance.StartConcept(concept);
     }
 
     // 다음 컨셉으로 넘어간다. 마지막 다음은 첫 컨셉이다.

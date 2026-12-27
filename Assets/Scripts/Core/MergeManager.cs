@@ -27,7 +27,6 @@ public class MergeManager : Singleton<MergeManager>
         PoolingManager.Instance.ItemPool.Release(draggedItem);
 
         storedItem.UpgradeItem();
-        Merged?.Invoke(storedItem);
         storedItem.PlayPunch();
 
         AudioManager.Instance.PlaySfx(Sfx.Merge);
@@ -37,5 +36,7 @@ public class MergeManager : Singleton<MergeManager>
             GameManager.Instance.ShakeCamera();
             ParticleBurst.Play(targetPos, storedItem.Sprite);
         }
+
+        Merged?.Invoke(storedItem);
     }
 }

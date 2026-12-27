@@ -108,6 +108,8 @@ public class Icon : MonoBehaviour, IMergeable
 
     public int Level => spriteIndex;
 
+    public Vector2Int Cell => gridIndex;
+
     public Sprite Sprite => spriteRenderer.sprite;
 
     public void PrepareMerge()

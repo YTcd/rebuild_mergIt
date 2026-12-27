@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -10,6 +11,8 @@ public class ItemSpawner : MonoBehaviour
     private PoolingManager poolingManager;
     [SerializeField]
     private RectTransform spawnButton;
+    public event Action<Icon> Spawned;
+
     private readonly List<Vector2Int> emptyCells = new List<Vector2Int>();
     private Coroutine shakeRoutine;
     private Vector2 buttonOriginPos;
@@ -28,13 +31,14 @@ public class ItemSpawner : MonoBehaviour
             AudioManager.Instance.PlaySfx(Sfx.Fail);
             return;
         }
-        Vector2Int validPos = emptyCells[Random.Range(0, emptyCells.Count)];
+        Vector2Int validPos = emptyCells[UnityEngine.Random.Range(0, emptyCells.Count)];
         Icon item = poolingManager.ItemPool.Get();
         item.transform.SetParent(iconContainer.transform);
         GridHandler.Instance.Board.Set(validPos, item);
         item.Init(validPos, GameManager.Instance.Concept.SpawnLevel);
         item.PlayPopIn();
         AudioManager.Instance.PlaySfx(Sfx.Spawn);
+        Spawned?.Invoke(item);
     }
 
     private void ShakeButton()

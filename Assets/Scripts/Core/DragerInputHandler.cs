@@ -50,6 +50,12 @@ public class DraggerInputHandler : MonoBehaviour
         Collider2D hit = Physics2D.OverlapPoint(worldPos);
         if (hit == null) return;
 
+        if (hit.TryGetComponent(out CollectButton collect))
+        {
+            collect.Press();
+            return;
+        }
+
         if (!hit.TryGetComponent(out Dragger dragger) || !dragger.CanDrag) return;
 
         draggingItem = dragger;
