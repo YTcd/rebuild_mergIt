@@ -1,3 +1,4 @@
+using System;
 using DG.Tweening;
 using UnityEngine;
 
@@ -15,8 +16,6 @@ public class GameManager : Singleton<GameManager>
     private float buttonMargin = 24f;
     [SerializeField, Range(0.1f, 0.4f)]
     private float maxStripFraction = 0.22f;
-    public UIHandler UiHandler;
-    public GameTimer Timer;
 
     public const int GridSize = 9;
     public const int MaxLevel = 4;
@@ -28,11 +27,29 @@ public class GameManager : Singleton<GameManager>
     public float TileSpriteSize = 74f;
     public Rect BoardBounds;
 
+    private readonly GameStateMachine stateMachine = new GameStateMachine();
+    public GameState State => stateMachine.State;
+    public bool IsPlaying => State == GameState.Playing;
+    public bool ChangeState(GameState next) => stateMachine.TryChange(next);
+
+    public int Score { get; private set; }
+    public event Action<int> ScoreChanged;
+
     protected override void OnAwake()
     {
         boardSize = TileSpriteSize * GridSize;
         Fit();
         GenerateBoard();
+        MergeManager.Instance.Merged += (_, score) => AddScore(score);
+    }
+
+    // 플레이 중에만 점수를 더하고 ScoreChanged로 알린다.
+    public void AddScore(int amount)
+    {
+        if (amount == 0 || !IsPlaying) return;
+
+        Score += amount;
+        ScoreChanged?.Invoke(Score);
     }
 
     void Update()

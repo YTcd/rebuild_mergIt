@@ -19,7 +19,7 @@ public class StartScreen : MonoBehaviour
     public void StartGame()
     {
         gameObject.SetActive(false);
-        GameManager.Instance.Timer.StartTimer();
+        GameManager.Instance.ChangeState(GameState.Playing);
         AudioManager.Instance.PlayBgm();
     }
 }

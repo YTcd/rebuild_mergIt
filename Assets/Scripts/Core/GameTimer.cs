@@ -11,7 +11,6 @@ public class GameTimer : MonoBehaviour
     private GameOverScreen gameOverScreen;
 
     private float remaining;
-    public bool IsPlaying { get; private set; }
 
     void Awake()
     {
@@ -22,22 +21,16 @@ public class GameTimer : MonoBehaviour
     // 남은 시간을 줄이고, 0이 되면 플레이를 멈추고 게임오버 화면을 띄운다.
     void Update()
     {
-        if (!IsPlaying) return;
+        if (!GameManager.Instance.IsPlaying) return;
 
         remaining -= Time.deltaTime;
         if (remaining <= 0f)
         {
             remaining = 0f;
-            IsPlaying = false;
-            gameOverScreen.Show(GameManager.Instance.UiHandler.Current);
+            GameManager.Instance.ChangeState(GameState.GameOver);
+            gameOverScreen.Show(GameManager.Instance.Score);
         }
         UpdateText();
-    }
-
-    public void StartTimer()
-    {
-        remaining = timeLimit;
-        IsPlaying = true;
     }
 
     private void UpdateText()

@@ -67,7 +67,7 @@ public class ItemSpawner : MonoBehaviour
 
     private int GetSpawnLevel()
     {
-        int score = GameManager.Instance.UiHandler.Current;
+        int score = GameManager.Instance.Score;
         int level = 0;
         foreach (int threshold in levelThresholds)
             if (score >= threshold) level++;

@@ -37,7 +37,7 @@ public class Dragger : MonoBehaviour
         if (!iconScript.IsMaxLevel) return;
 
         int score = iconScript.GetScore();
-        GameManager.Instance.UiHandler.AddScore(score);
+        GameManager.Instance.AddScore(score);
         FloatingText.Show(transform.position, $"+{score}");
         AudioManager.Instance.PlaySfx(Sfx.Convert);
         PoolingManager.Instance.ItemPool.Release(iconScript);

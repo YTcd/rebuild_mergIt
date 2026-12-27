@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using DG.Tweening;
 using UnityEngine;
@@ -10,6 +11,7 @@ public class MergeManager : Singleton<MergeManager>
     private int combo;
     private float lastMergeTime = float.NegativeInfinity;
 
+    public event Action<Icon, int> Merged;
 
     public void MergeItem(Icon draggedItem, Vector2Int gridIndex)
     {
@@ -32,8 +34,8 @@ public class MergeManager : Singleton<MergeManager>
 
         int combo = RegisterCombo();
         int score = storedItem.GetScore() * combo;
-        GameManager.Instance.UiHandler.AddScore(score);
         storedItem.UpgradeItem();
+        Merged?.Invoke(storedItem, score);
         storedItem.PlayPunch();
 
         FloatingText.Show(targetPos, combo > 1 ? $"+{score}\nCombo x{combo}" : $"+{score}");
