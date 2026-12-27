@@ -54,7 +54,7 @@
 
 - [ ] README에 플레이 GIF와 스크린샷 (headless 브라우저로는 렌더링이 안 돼 실제 브라우저에서 캡처 필요)
 - [ ] README 구조 다이어그램과 기술적 의사결정에 목표 타일, 컨셉 시스템 반영
-- [ ] GameCI로 WebGL 빌드와 Pages 배포 (초안 `.github/workflows/webgl.yml`. Unity 라이선스 secrets 3개 등록, Pages Source를 GitHub Actions로 변경, 첫 실행 후 `docs/` 커밋 방식 정리)
+- [ ] GameCI로 WebGL 빌드와 Pages 배포 (초안 `ci/webgl.yml`. push 계정 토큰에 `workflow` 권한을 추가한 뒤 `.github/workflows/`로 옮기기, Unity 라이선스 secrets 3개 등록, Pages Source를 GitHub Actions로 변경, 첫 실행 후 `docs/` 커밋 방식 정리)
 
 ---
 
