@@ -19,9 +19,9 @@ MonoBehaviour:
   - {fileID: 21300000, guid: f7ba751bfd90cc142989d72c2c2cbf32, type: 3}
   - {fileID: 21300000, guid: 6ab36f9aa8000514db86597662558a96, type: 3}
   - {fileID: 21300000, guid: e098e5c62aba1ef4e8ea9fefe3939756, type: 3}
-  floor: {fileID: 1102526082827792319, guid: 69a7dd20c71a8dd47ba887df23cd00fd, type: 3}
-  background: {fileID: 0}
-  goalTile: {fileID: 0}
+  floor: {fileID: 534929066052301257, guid: 0dbf391dd73e93f4e8a122b0ac62a72d, type: 3}
+  background: {fileID: -1122682241706582374, guid: 74e2cefcf2eba2141b8bcd05661aad78, type: 3}
+  goalTile: {fileID: 71866038586831240, guid: a7fe4f4ea2331d14c9ae591121970eee, type: 3}
   boardFrame: {fileID: 0}
   accent: {r: 0.98, g: 0.8, b: 0.25, a: 1}
   spawnLevel: 0
