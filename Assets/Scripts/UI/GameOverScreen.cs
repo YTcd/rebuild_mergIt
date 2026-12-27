@@ -36,6 +36,6 @@ public class GameOverScreen : MonoBehaviour
     public void Restart()
     {
         StartScreen.SkipOnLoad = true;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        ScreenFader.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }
