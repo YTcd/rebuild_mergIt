@@ -31,15 +31,4 @@ public class Dragger : MonoBehaviour
         GridHandler.Instance.ClearHighlight();
         iconScript.SnapToNearestCell();
     }
-
-    public void OnDoubleClicked()
-    {
-        if (!iconScript.IsMaxLevel) return;
-
-        int score = iconScript.GetScore();
-        GameManager.Instance.AddScore(score);
-        FloatingText.Show(transform.position, $"+{score}");
-        AudioManager.Instance.PlaySfx(Sfx.Convert);
-        PoolingManager.Instance.ItemPool.Release(iconScript);
-    }
 }

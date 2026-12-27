@@ -9,15 +9,6 @@ public class DraggerInputHandler : MonoBehaviour
     private Dragger draggingItem;
     private Camera mainCamera;
 
-    private const float TapMaxDuration = 0.25f;
-    private const float TapMaxDistance = 0.2f;
-    private const float DoubleClickInterval = 0.3f;
-
-    private float pressTime;
-    private Vector3 pressWorldPos;
-    private float lastClickTime = -1f;
-    private Dragger lastClickedItem;
-
     void Awake()
     {
         mainCamera = Camera.main;
@@ -63,37 +54,13 @@ public class DraggerInputHandler : MonoBehaviour
 
         draggingItem = dragger;
         draggingItem.OnDragStart();
-
-        pressTime = Time.time;
-        pressWorldPos = worldPos;
     }
 
     private void OnDragEnd(InputAction.CallbackContext ctx)
     {
         if (draggingItem == null) return;
 
-        bool isTap = Time.time - pressTime <= TapMaxDuration && Vector3.Distance(draggingItem.transform.position, pressWorldPos) <= TapMaxDistance;
-
         draggingItem.OnDragEnd();
-
-        if (isTap)
-        {
-            if (draggingItem == lastClickedItem && Time.time - lastClickTime <= DoubleClickInterval)
-            {
-                draggingItem.OnDoubleClicked();
-                lastClickedItem = null;
-            }
-            else
-            {
-                lastClickedItem = draggingItem;
-                lastClickTime = Time.time;
-            }
-        }
-        else
-        {
-            lastClickedItem = null;
-        }
-
         draggingItem = null;
     }
 

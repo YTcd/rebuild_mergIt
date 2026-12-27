@@ -14,28 +14,28 @@ public class UIHandler : MonoBehaviour
 
     void Awake()
     {
-        score.SetText("Score : 0");
+        score.SetText("Chip : 0");
     }
 
     void OnEnable()
     {
-        GameManager.Instance.ScoreChanged += ShowScore;
+        GameManager.Instance.ChipsChanged += ShowChips;
     }
 
     void OnDisable()
     {
         if (GameManager.HasInstance)
-            GameManager.Instance.ScoreChanged -= ShowScore;
+            GameManager.Instance.ChipsChanged -= ShowChips;
     }
 
-    private void ShowScore(int current)
+    private void ShowChips(int current)
     {
-        // 표시 점수를 현재 점수까지 카운트업한다.
+        // 표시 값을 현재 chip 수까지 카운트업한다.
         countUpTween?.Kill();
         countUpTween = DOTween.To(() => displayed, v =>
         {
             displayed = v;
-            score.SetText("Score : {0}", displayed);
+            score.SetText("Chip : {0}", displayed);
         }, current, CountUpDuration).SetEase(Ease.OutQuad).SetLink(gameObject);
     }
 }

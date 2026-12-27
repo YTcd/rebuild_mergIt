@@ -34,8 +34,8 @@ public class GameManager : Singleton<GameManager>
     public bool IsPlaying => State == GameState.Playing;
     public bool ChangeState(GameState next) => stateMachine.TryChange(next);
 
-    public int Score { get; private set; }
-    public event Action<int> ScoreChanged;
+    public int Chips { get; private set; }
+    public event Action<int> ChipsChanged;
 
     protected override void OnAwake()
     {
@@ -43,16 +43,15 @@ public class GameManager : Singleton<GameManager>
         GenerateBoard();
         ApplyConcept();
         Fit();
-        MergeManager.Instance.Merged += (_, score) => AddScore(score);
     }
 
-    // 플레이 중에만 점수를 더하고 ScoreChanged로 알린다.
-    public void AddScore(int amount)
+    // collect 보상으로 받은 chip을 더하고 ChipsChanged로 알린다.
+    public void AddChips(int amount)
     {
-        if (amount == 0 || !IsPlaying) return;
+        if (amount <= 0) return;
 
-        Score += amount;
-        ScoreChanged?.Invoke(Score);
+        Chips += amount;
+        ChipsChanged?.Invoke(Chips);
     }
 
     void Update()

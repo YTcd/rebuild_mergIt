@@ -117,10 +117,6 @@ public class Icon : MonoBehaviour, IMergeable
         IsBusy = true;
     }
 
-    public int GetScore()
-    {
-        return 1 << spriteIndex;
-    }
 
     public void UpgradeItem()
     {
