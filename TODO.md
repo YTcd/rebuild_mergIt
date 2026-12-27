@@ -57,7 +57,7 @@
 
 ## 5. 코드 구조 개선
 - [ ] `ItemData` ScriptableObject (스프라이트, 점수, 레벨)
-- [ ] `GameConfig` ScriptableObject (그리드 크기, 생성 임계값, 최대 레벨)
+- [x] `GameConfig` ScriptableObject (그리드 크기, 생성 임계값, 최대 레벨) (`Resources/GameConfig.asset`, `GameConfig.Current`)
 - [x] 매직넘버 제거 (최대 레벨 `4`: `AutoMerger`, `Dragger`, `Icon` / 생성 레벨 상한 `3`: `ItemSpawner`) (`GameManager.MaxLevel` / `MaxSpawnLevel`, `Icon.IsMaxLevel`)
 - [x] 게임 상태 머신 (Title / Playing / Paused / GameOver) (`GameStateMachine`, 허용 전이만 수행. Paused는 상태만 있고 UI는 4번 일시정지 메뉴에서)
 - [x] 이벤트 기반으로 전환 (`OnScoreChanged`, `OnMerged`, `OnSpawned`). `GameManager.Instance.UiHandler.AddScore` 직접 호출 제거 (`ScoreChanged`, `Merged` 적용. `OnSpawned`는 구독자가 없어 보류)
@@ -94,7 +94,7 @@
 ### 기획·디자인 결정이 필요
 - 1번 생성 쿨다운 / 에너지 제한, 목표 점수 / 레벨업 연출: 규칙과 수치를 정해야 함
 - 3-1번 전체 (컨셉 세트, 컨셉·스테이지 데이터, 클리어 조건, 스테이지 선택): 스테이지 규칙과 진행 구조를 정해야 함
-- 5번 `ItemData` / `GameConfig` ScriptableObject: 3-1번 컨셉 데이터 구조(컨셉이 레벨별 아이템을 갖는 형태)와 함께 정해야 함. 에셋 생성과 인스펙터 연결도 에디터 작업
+- 5번 `ItemData` ScriptableObject: 3-1번 컨셉 데이터 구조(컨셉이 레벨별 아이템을 갖는 형태)와 함께 정해야 함. 에셋 생성과 인스펙터 연결도 에디터 작업
 - 5번 `OnSpawned` 이벤트: 지금은 구독할 곳이 없음. 튜토리얼이나 미션을 만들 때 추가
 - 6번 특수 아이템, 일일 미션, 업적: 규칙 설계 필요
 

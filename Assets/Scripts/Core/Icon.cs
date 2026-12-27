@@ -5,7 +5,7 @@ using UnityEngine;
 public class Icon : MonoBehaviour, IMergeable
 {
     [SerializeField]
-    private Sprite[] iconSprites = new Sprite[GameManager.MaxLevel + 1];
+    private Sprite[] iconSprites;
 
     private SpriteRenderer spriteRenderer;
     private BoxCollider2D boxCollider;
@@ -106,7 +106,7 @@ public class Icon : MonoBehaviour, IMergeable
         levelText.SetText((index + 1).ToString());
     }
 
-    public bool IsMaxLevel => spriteIndex == GameManager.MaxLevel;
+    public bool IsMaxLevel => spriteIndex == GameConfig.Current.MaxLevel;
 
     public int Level => spriteIndex;
 
@@ -142,9 +142,9 @@ public class Icon : MonoBehaviour, IMergeable
         Vector2 nearestPos = currentPos;
         Vector2Int nearestIndex = new Vector2Int();
         float minValue = float.PositiveInfinity;
-        for (int i = 0; i < GameManager.GridSize; i++)
+        for (int i = 0; i < gridHandler.Board.Size; i++)
         {
-            for (int j = 0; j < GameManager.GridSize; j++)
+            for (int j = 0; j < gridHandler.Board.Size; j++)
             {
                 Vector2 gridPos = gridHandler.GetPosition(new Vector2Int(i, j));
                 float distance = Vector2.Distance(currentPos, gridPos);

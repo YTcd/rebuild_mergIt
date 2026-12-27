@@ -17,10 +17,6 @@ public class GameManager : Singleton<GameManager>
     [SerializeField, Range(0.1f, 0.4f)]
     private float maxStripFraction = 0.22f;
 
-    public const int GridSize = 9;
-    public const int MaxLevel = 4;
-    public const int MaxSpawnLevel = MaxLevel - 1;
-
     private float boardSize;
     private int lastWidth, lastHeight;
 
@@ -37,7 +33,7 @@ public class GameManager : Singleton<GameManager>
 
     protected override void OnAwake()
     {
-        boardSize = TileSpriteSize * GridSize;
+        boardSize = TileSpriteSize * GameConfig.Current.GridSize;
         Fit();
         GenerateBoard();
         MergeManager.Instance.Merged += (_, score) => AddScore(score);
@@ -117,16 +113,17 @@ public class GameManager : Singleton<GameManager>
 
     private void GenerateBoard()
     {
+        int gridSize = GameConfig.Current.GridSize;
         float spriteWorldSize = tileSprite.bounds.size.x;
         float scale = TileSpriteSize / spriteWorldSize;
-        float offset = (GridSize - 1) / 2f;
+        float offset = (gridSize - 1) / 2f;
 
         float halfBoardSize = boardSize / 2f;
         BoardBounds = new Rect(-halfBoardSize, -halfBoardSize, boardSize, boardSize);
 
-        for (int x = 0; x < GridSize; x++)
+        for (int x = 0; x < gridSize; x++)
         {
-            for (int y = 0; y < GridSize; y++)
+            for (int y = 0; y < gridSize; y++)
             {
                 Vector2 pos = new Vector2((x - offset) * TileSpriteSize, (y - offset) * TileSpriteSize);
                 GridHandler.Instance.SetPosition(x, y, pos);

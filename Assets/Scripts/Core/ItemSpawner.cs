@@ -9,8 +9,6 @@ public class ItemSpawner : MonoBehaviour
     [SerializeField]
     private PoolingManager poolingManager;
     [SerializeField]
-    private int[] levelThresholds = { 100, 500 };
-    [SerializeField]
     private RectTransform spawnButton;
     private readonly List<Vector2Int> emptyCells = new List<Vector2Int>();
     private Coroutine shakeRoutine;
@@ -69,9 +67,9 @@ public class ItemSpawner : MonoBehaviour
     {
         int score = GameManager.Instance.Score;
         int level = 0;
-        foreach (int threshold in levelThresholds)
+        foreach (int threshold in GameConfig.Current.SpawnLevelThresholds)
             if (score >= threshold) level++;
 
-        return Mathf.Min(level, GameManager.MaxSpawnLevel);
+        return Mathf.Min(level, GameConfig.Current.MaxSpawnLevel);
     }
 }
