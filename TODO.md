@@ -83,7 +83,7 @@
 - [ ] README에 플레이 GIF와 스크린샷 추가
 - [x] README에 아키텍처 다이어그램 추가 (mermaid)
 - [x] 기술적 의사결정 정리 (오브젝트 풀, 해상도 대응, 입력 처리 등) (README)
-- [ ] GitHub Actions(GameCI)로 WebGL 자동 빌드 및 배포 (수동으로 빌드 결과물을 커밋하는 방식 대체)
+- [ ] GitHub Actions(GameCI)로 WebGL 자동 빌드 및 배포 (수동으로 빌드 결과물을 커밋하는 방식 대체) (초안: `.github/workflows/webgl.yml`, 미실행)
 
 ---
 
@@ -107,7 +107,7 @@
 
 ### 외부 설정이 필요
 - 6번 리더보드: 백엔드 선택
-- 7번 GameCI: Unity 라이선스 secrets 등록, GitHub Pages 배포 방식 변경(현재 `docs/` 커밋 방식) 결정 필요
+- 7번 GameCI: 워크플로 초안 작성됨(수동 실행 전용). Unity 라이선스 secrets 3개 등록, Pages Source를 GitHub Actions로 변경, 첫 실행 확인 후 `docs/` 커밋 방식 정리 필요
 
 ### 이 환경에서 만들 수 없음
 - 7번 플레이 GIF와 스크린샷: headless 브라우저의 GPU가 URP 셰이더를 지원하지 않아 화면이 그려지지 않음. 실제 브라우저에서 캡처 필요
