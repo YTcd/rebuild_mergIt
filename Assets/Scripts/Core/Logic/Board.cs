@@ -11,6 +11,7 @@ public interface IMergeable
 public sealed class Board<T> where T : class, IMergeable
 {
     private readonly T[,] cells;
+    private readonly bool[,] blocked;
     private readonly int maxLevel;
 
     public int Size { get; }
@@ -20,6 +21,7 @@ public sealed class Board<T> where T : class, IMergeable
         Size = size;
         this.maxLevel = maxLevel;
         cells = new T[size, size];
+        blocked = new bool[size, size];
     }
 
     public bool IsInside(Vector2Int cell) =>
@@ -29,17 +31,27 @@ public sealed class Board<T> where T : class, IMergeable
 
     public void Set(Vector2Int cell, T item)
     {
-        if (IsInside(cell)) cells[cell.x, cell.y] = item;
+        if (IsInside(cell) && !blocked[cell.x, cell.y]) cells[cell.x, cell.y] = item;
     }
 
     public void Clear(Vector2Int cell) => Set(cell, null);
+
+    // 막힌 칸(목표 타일 자리)에는 아이템을 둘 수 없고 빈칸으로도 세지 않는다.
+    public void Block(Vector2Int cell)
+    {
+        if (IsInside(cell)) blocked[cell.x, cell.y] = true;
+    }
+
+    public bool IsBlocked(Vector2Int cell) => IsInside(cell) && blocked[cell.x, cell.y];
+
+    public void ResetBlocks() => System.Array.Clear(blocked, 0, blocked.Length);
 
     public void CollectEmptyCells(List<Vector2Int> result)
     {
         result.Clear();
         for (int x = 0; x < Size; x++)
             for (int y = 0; y < Size; y++)
-                if (cells[x, y] == null) result.Add(new Vector2Int(x, y));
+                if (cells[x, y] == null && !blocked[x, y]) result.Add(new Vector2Int(x, y));
     }
 
     // 같은 레벨이고 둘 다 대기 중이며 최고 레벨이 아니면 합성할 수 있다.

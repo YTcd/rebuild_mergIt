@@ -158,6 +158,10 @@ public class Icon : MonoBehaviour, IMergeable
         {
             ReturnToOriginPos();
         }
+        else if (gridHandler.Board.IsBlocked(nearestIndex))
+        {
+            RejectDrop();
+        }
         else if (target == null)
         {
             gridHandler.Board.Clear(gridIndex);

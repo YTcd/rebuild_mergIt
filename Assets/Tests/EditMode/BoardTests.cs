@@ -69,6 +69,33 @@ public class BoardTests
     }
 
     [Test]
+    public void BlockedCell_IsNotEmptyAndRejectsItems()
+    {
+        var cell = new Vector2Int(1, 1);
+        board.Block(cell);
+        board.Set(cell, new Item(0));
+
+        Assert.IsTrue(board.IsBlocked(cell));
+        Assert.IsNull(board.Get(cell));
+        var empty = new List<Vector2Int>();
+        board.CollectEmptyCells(empty);
+        CollectionAssert.DoesNotContain(empty, cell);
+        Assert.AreEqual(Size * Size - 1, empty.Count);
+    }
+
+    [Test]
+    public void ResetBlocks_FreesBlockedCells()
+    {
+        var cell = new Vector2Int(2, 0);
+        board.Block(cell);
+        board.ResetBlocks();
+
+        Assert.IsFalse(board.IsBlocked(cell));
+        board.Set(cell, new Item(0));
+        Assert.IsNotNull(board.Get(cell));
+    }
+
+    [Test]
     public void FullBoard_HasNoEmptyCells()
     {
         FillAll(0);
