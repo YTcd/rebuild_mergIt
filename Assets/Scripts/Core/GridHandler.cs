@@ -1,35 +1,11 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class GridHandler : MonoBehaviour
+public class GridHandler : Singleton<GridHandler>
 {
-    private static GridHandler instance;
-    public static GridHandler Instance
-    {
-        get
-        {
-            if (instance == null)
-            {
-                instance = FindFirstObjectByType<GridHandler>();
-                if (instance == null)
-                    instance = new GameObject(nameof(GridHandler)).AddComponent<GridHandler>();
-            }
-            return instance;
-        }
-    }
-
     private GameObject[,] cells = new GameObject[GameManager.GridSize, GameManager.GridSize];
     private Vector2[,] gridPositions = new Vector2[GameManager.GridSize, GameManager.GridSize];
     private readonly List<Icon> highlighted = new List<Icon>();
-    void Awake()
-    {
-        if (instance != null && instance != this)
-        {
-            Destroy(gameObject);
-            return;
-        }
-        instance = this;
-    }
 
     public void SetPosition(int x, int y, Vector2 pos)
     {

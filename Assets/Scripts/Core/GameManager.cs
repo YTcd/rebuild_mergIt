@@ -1,22 +1,8 @@
 using DG.Tweening;
 using UnityEngine;
 
-public class GameManager : MonoBehaviour
+public class GameManager : Singleton<GameManager>
 {
-    private static GameManager instance;
-    public static GameManager Instance
-    {
-        get
-        {
-            if (instance == null)
-            {
-                instance = FindFirstObjectByType<GameManager>();
-                if (instance == null)
-                    instance = new GameObject(nameof(GameManager)).AddComponent<GameManager>();
-            }
-            return instance;
-        }
-    }
     [SerializeField]
     private Camera mainCamera;
     [SerializeField]
@@ -40,14 +26,8 @@ public class GameManager : MonoBehaviour
     public float TileSpriteSize = 74f;
     public Rect BoardBounds;
 
-    void Awake()
+    protected override void OnAwake()
     {
-        if (instance != null && instance != this)
-        {
-            Destroy(gameObject);
-            return;
-        }
-        instance = this;
         boardSize = TileSpriteSize * GridSize;
         Fit();
         GenerateBoard();

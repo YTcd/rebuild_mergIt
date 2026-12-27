@@ -2,38 +2,14 @@ using System.Collections;
 using DG.Tweening;
 using UnityEngine;
 
-public class MergeManager : MonoBehaviour
+public class MergeManager : Singleton<MergeManager>
 {
-    private static MergeManager instance;
-    public static MergeManager Instance
-    {
-        get
-        {
-            if (instance == null)
-            {
-                instance = FindFirstObjectByType<MergeManager>();
-                if (instance == null)
-                    instance = new GameObject(nameof(MergeManager)).AddComponent<MergeManager>();
-            }
-            return instance;
-        }
-    }
-
     private const float ComboWindow = 2f;
     private const int MaxCombo = 5;
 
     private int combo;
     private float lastMergeTime = float.NegativeInfinity;
 
-    void Awake()
-    {
-        if (instance != null && instance != this)
-        {
-            Destroy(gameObject);
-            return;
-        }
-        instance = this;
-    }
 
     public void MergeItem(GameObject draggedItem, Vector2Int gridIndex)
     {

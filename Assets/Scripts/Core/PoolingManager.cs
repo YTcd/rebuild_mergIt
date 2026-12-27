@@ -1,23 +1,8 @@
 using UnityEngine;
 using UnityEngine.Pool;
 
-public class PoolingManager : MonoBehaviour
+public class PoolingManager : Singleton<PoolingManager>
 {
-    private static PoolingManager instance;
-    public static PoolingManager Instance
-    {
-        get
-        {
-            if (instance == null)
-            {
-                instance = FindFirstObjectByType<PoolingManager>();
-                if (instance == null)
-                    instance = new GameObject(nameof(PoolingManager)).AddComponent<PoolingManager>();
-            }
-            return instance;
-        }
-    }
-
     [SerializeField]
     private Icon iconPrefab;
 
@@ -31,15 +16,6 @@ public class PoolingManager : MonoBehaviour
         floatingTextPool ??= new ObjectPool<FloatingText>(CreatePooledFloatingText, OnTakeFloatingTextFromPool, OnReturnedFloatingTextToPool, OnDestroyPooledFloatingText);
 
 
-    void Awake()
-    {
-        if (instance != null && instance != this)
-        {
-            Destroy(gameObject);
-            return;
-        }
-        instance = this;
-    }
 
     private Icon CreatePooledItem()
     {

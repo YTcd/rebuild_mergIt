@@ -4,38 +4,16 @@ using UnityEngine;
 public enum Sfx { Spawn, Merge, Drop, Fail, Convert, GameOver }
 
 // Resources/Audio 폴더의 클립을 이름으로 불러와 재생한다. BGM은 "bgm" 클립이 있을 때만 재생한다.
-public class AudioManager : MonoBehaviour
+public class AudioManager : Singleton<AudioManager>
 {
-    private static AudioManager instance;
-    public static AudioManager Instance
-    {
-        get
-        {
-            if (instance == null)
-            {
-                instance = FindFirstObjectByType<AudioManager>();
-                if (instance == null)
-                    instance = new GameObject(nameof(AudioManager)).AddComponent<AudioManager>();
-            }
-            return instance;
-        }
-    }
-
     private const string AudioPath = "Audio/";
 
     private AudioSource bgmSource;
     private AudioSource sfxSource;
     private readonly Dictionary<Sfx, AudioClip> sfxClips = new Dictionary<Sfx, AudioClip>();
 
-    void Awake()
+    protected override void OnAwake()
     {
-        if (instance != null && instance != this)
-        {
-            Destroy(gameObject);
-            return;
-        }
-        instance = this;
-
         bgmSource = gameObject.AddComponent<AudioSource>();
         bgmSource.loop = true;
         bgmSource.playOnAwake = false;
