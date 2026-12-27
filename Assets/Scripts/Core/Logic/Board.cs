@@ -58,6 +58,15 @@ public sealed class Board<T> where T : class, IMergeable
     public bool CanMerge(T a, T b) =>
         a != b && a.Level == b.Level && a.Level < maxLevel && !a.IsBusy && !b.IsBusy;
 
+    public IEnumerable<T> Items
+    {
+        get
+        {
+            foreach (T item in cells)
+                if (item != null) yield return item;
+        }
+    }
+
     public IEnumerable<T> MergeCandidates(T dragged)
     {
         foreach (T item in cells)

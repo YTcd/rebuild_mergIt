@@ -51,5 +51,15 @@ public class DemoLoopTests
         yield return new WaitForSeconds(1.5f);
 
         Assert.AreEqual(30, Get<int>(gameManager, "Chips"), "Lv.3 goal pays (2 + 1) * 10 chips");
+
+        // 유일한 목표를 collect 했으므로 다음 컨셉으로 자동 전환된다.
+        yield return new WaitForSeconds(1.5f);
+        Assert.AreEqual("Mimic", Get<string>(Get<object>(gameManager, "Concept"), "DisplayName"));
+        Assert.AreEqual("Playing", Get<object>(gameManager, "State").ToString());
+        Assert.AreEqual(30, Get<int>(gameManager, "Chips"), "chips carry over to the next concept");
+
+        Type iconType = T("Icon");
+        Assert.AreEqual(0, UnityEngine.Object.FindObjectsByType(iconType, FindObjectsSortMode.None).Length, "board is cleared");
+        Assert.AreEqual(3, UnityEngine.Object.FindObjectsByType(T("GoalView"), FindObjectsSortMode.None).Length, "mimic has 3 goals");
     }
 }

@@ -1,16 +1,16 @@
+using System;
 using DG.Tweening;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-// 화면을 검게 덮은 뒤 씬을 로드하고 다시 걷어내는 전환 연출. 오버레이는 씬이 바뀌어도 유지된다.
+// 화면을 검게 덮고, 덮인 순간 atBlack을 실행한 뒤 다시 걷어내는 전환 연출. 오버레이는 씬이 바뀌어도 유지된다.
 public static class ScreenFader
 {
     private const float Duration = 0.3f;
 
     private static Image overlay;
 
-    public static void LoadScene(int buildIndex)
+    public static void Fade(Action atBlack)
     {
         Image image = GetOverlay();
         image.raycastTarget = true;
@@ -18,7 +18,7 @@ public static class ScreenFader
 
         FadeTo(image, 1f).OnComplete(() =>
         {
-            SceneManager.LoadScene(buildIndex);
+            atBlack();
             FadeTo(image, 0f).OnComplete(() => image.raycastTarget = false);
         });
     }
@@ -33,7 +33,7 @@ public static class ScreenFader
         if (overlay != null) return overlay;
 
         GameObject root = new GameObject(nameof(ScreenFader));
-        Object.DontDestroyOnLoad(root);
+        UnityEngine.Object.DontDestroyOnLoad(root);
         Canvas canvas = root.AddComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
         canvas.sortingOrder = short.MaxValue;

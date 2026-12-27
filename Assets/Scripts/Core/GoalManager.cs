@@ -9,6 +9,7 @@ public class GoalManager : Singleton<GoalManager>
     private const float AbsorbDuration = 0.35f;
     private const int ChipPieces = 8;
     private const int ChipsPerLevel = 10;
+    private const float ClearDelay = 0.5f;
 
     private readonly List<GoalView> views = new List<GoalView>();
     private GoalTracker tracker;
@@ -73,7 +74,27 @@ public class GoalManager : Singleton<GoalManager>
         AudioManager.Instance.PlaySfx(Sfx.Merge);
 
         int reward = (tracker[index].Level + 1) * ChipsPerLevel;
+        FloatingText.Show(view.transform.position, $"+{reward}");
         Vector3 target = chipCounter.CounterWorldPosition(Camera.main);
-        ChipBurst.Play(view.transform.position, target, ChipPieces, reward, GameManager.Instance.AddChips, null);
+        System.Action onDone = tracker.AllCollected ? ClearConcept : null;
+        ChipBurst.Play(view.transform.position, target, ChipPieces, reward, GameManager.Instance.AddChips, onDone);
+    }
+
+    // 모든 목표를 collect 했다: 보드를 비우고 다음 컨셉을 시작한다.
+    private void ClearConcept()
+    {
+        GameManager game = GameManager.Instance;
+        if (!game.ChangeState(GameState.Cleared)) return;
+        AudioManager.Instance.PlaySfx(Sfx.Clear);
+
+        DOVirtual.DelayedCall(ClearDelay, () => ScreenFader.Fade(() =>
+        {
+            var icons = new List<Icon>(GridHandler.Instance.Board.Items);
+            foreach (Icon icon in icons)
+                PoolingManager.Instance.ItemPool.Release(icon);
+
+            game.NextConcept();
+            game.ChangeState(GameState.Playing);
+        }));
     }
 }

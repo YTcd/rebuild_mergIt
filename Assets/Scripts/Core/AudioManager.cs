@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public enum Sfx { Spawn, Merge, Drop, Fail, GameOver }
+public enum Sfx { Spawn, Merge, Drop, Fail, Clear }
 
 // Resources/Audio 폴더의 클립을 이름으로 불러와 재생한다. BGM은 "bgm" 클립이 있을 때만 재생한다.
 public class AudioManager : Singleton<AudioManager>

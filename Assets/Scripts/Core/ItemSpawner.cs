@@ -24,6 +24,8 @@ public class ItemSpawner : MonoBehaviour
 
     public void GenerateIcon()
     {
+        if (!GameManager.Instance.IsPlaying) return;
+
         GridHandler.Instance.Board.CollectEmptyCells(emptyCells);
         if (emptyCells.Count == 0)
         {

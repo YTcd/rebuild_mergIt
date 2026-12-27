@@ -69,6 +69,17 @@ public class BoardTests
     }
 
     [Test]
+    public void Items_ReturnsEveryPlacedItem()
+    {
+        var a = new Item(0);
+        var b = new Item(3);
+        board.Set(new Vector2Int(0, 2), a);
+        board.Set(new Vector2Int(2, 1), b);
+
+        CollectionAssert.AreEquivalent(new[] { a, b }, board.Items.ToList());
+    }
+
+    [Test]
     public void BlockedCell_IsNotEmptyAndRejectsItems()
     {
         var cell = new Vector2Int(1, 1);
