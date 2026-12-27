@@ -41,7 +41,7 @@ public class MergeManager : Singleton<MergeManager>
         FloatingText.Show(targetPos, combo > 1 ? $"+{score}\nCombo x{combo}" : $"+{score}");
         AudioManager.Instance.PlaySfx(Sfx.Merge);
 
-        if (storedItemIcon.GetSpriteIndex() == 4)
+        if (storedItemIcon.IsMaxLevel)
         {
             GameManager.Instance.ShakeCamera();
             ParticleBurst.Play(targetPos, storedItem.GetComponent<SpriteRenderer>().sprite);

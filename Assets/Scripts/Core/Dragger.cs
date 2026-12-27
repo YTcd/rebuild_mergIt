@@ -34,7 +34,7 @@ public class Dragger : MonoBehaviour
 
     public void OnDoubleClicked()
     {
-        if (iconScript.GetSpriteIndex() != 4) return;
+        if (!iconScript.IsMaxLevel) return;
 
         int score = iconScript.GetScore();
         GameManager.Instance.UiHandler.AddScore(score);

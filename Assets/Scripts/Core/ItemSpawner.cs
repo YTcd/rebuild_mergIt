@@ -71,7 +71,7 @@ public class ItemSpawner : MonoBehaviour
         foreach (int threshold in levelThresholds)
             if (score >= threshold) level++;
 
-        return Mathf.Min(level, 3);
+        return Mathf.Min(level, GameManager.MaxSpawnLevel);
     }
 
     private Vector2Int GetEmptyGrid()

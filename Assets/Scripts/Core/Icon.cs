@@ -5,7 +5,7 @@ using UnityEngine;
 public class Icon : MonoBehaviour
 {
     [SerializeField]
-    private Sprite[] iconSprites = new Sprite[5];
+    private Sprite[] iconSprites = new Sprite[GameManager.MaxLevel + 1];
 
     private SpriteRenderer spriteRenderer;
     private BoxCollider2D boxCollider;
@@ -106,6 +106,8 @@ public class Icon : MonoBehaviour
         levelText.SetText((index + 1).ToString());
     }
 
+    public bool IsMaxLevel => spriteIndex == GameManager.MaxLevel;
+
     public int GetSpriteIndex()
     {
         return spriteIndex;
@@ -171,7 +173,7 @@ public class Icon : MonoBehaviour
             AudioManager.Instance.PlaySfx(Sfx.Drop);
         }
         else if (gridHandler.GetItem(nearestIndex).GetComponent<Icon>().GetSpriteIndex() != spriteIndex
-        || spriteIndex == 4 || gridHandler.GetItem(nearestIndex).GetComponent<Icon>().IsBusy == true)
+        || IsMaxLevel || gridHandler.GetItem(nearestIndex).GetComponent<Icon>().IsBusy == true)
         {
             RejectDrop();
         }

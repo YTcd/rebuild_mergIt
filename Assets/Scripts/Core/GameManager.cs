@@ -19,6 +19,8 @@ public class GameManager : Singleton<GameManager>
     public GameTimer Timer;
 
     public const int GridSize = 9;
+    public const int MaxLevel = 4;
+    public const int MaxSpawnLevel = MaxLevel - 1;
 
     private float boardSize;
     private int lastWidth, lastHeight;

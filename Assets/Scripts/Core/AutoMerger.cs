@@ -18,7 +18,7 @@ public class AutoMerger : MonoBehaviour
             if (item == null) continue;
 
             Icon icon = item.GetComponent<Icon>();
-            if (icon == null || icon.GetSpriteIndex() == 4) continue;
+            if (icon == null || icon.IsMaxLevel) continue;
 
             for (int j = i + 1; j < gridSize * gridSize; j++)
             {

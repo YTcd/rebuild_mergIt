@@ -15,7 +15,7 @@ public class GridHandler : Singleton<GridHandler>
     // 드래그 중인 아이콘과 합성 가능한(같은 레벨, 대기 중) 아이콘을 강조한다.
     public void HighlightMergeable(Icon dragged)
     {
-        if (dragged.GetSpriteIndex() == 4) return;
+        if (dragged.IsMaxLevel) return;
 
         for (int x = 0; x < GameManager.GridSize; x++)
         {
