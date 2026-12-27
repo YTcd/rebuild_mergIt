@@ -10,7 +10,7 @@ public class GameStateMachineTests
     }
 
     [Test]
-    public void FullRound_TitleToPlayingToPausedToPlayingToGameOver()
+    public void FullRound_TitleToPlayingToPausedToPlayingToClearedToPlaying()
     {
         var machine = new GameStateMachine();
         var seen = new List<GameState>();
@@ -19,18 +19,19 @@ public class GameStateMachineTests
         Assert.IsTrue(machine.TryChange(GameState.Playing));
         Assert.IsTrue(machine.TryChange(GameState.Paused));
         Assert.IsTrue(machine.TryChange(GameState.Playing));
-        Assert.IsTrue(machine.TryChange(GameState.GameOver));
+        Assert.IsTrue(machine.TryChange(GameState.Cleared));
+        Assert.IsTrue(machine.TryChange(GameState.Playing));
 
         CollectionAssert.AreEqual(
-            new[] { GameState.Playing, GameState.Paused, GameState.Playing, GameState.GameOver }, seen);
-        Assert.AreEqual(GameState.GameOver, machine.State);
+            new[] { GameState.Playing, GameState.Paused, GameState.Playing, GameState.Cleared, GameState.Playing }, seen);
+        Assert.AreEqual(GameState.Playing, machine.State);
     }
 
     [TestCase(GameState.Title, GameState.Paused)]
-    [TestCase(GameState.Title, GameState.GameOver)]
-    [TestCase(GameState.Paused, GameState.GameOver)]
-    [TestCase(GameState.GameOver, GameState.Playing)]
-    [TestCase(GameState.Playing, GameState.Playing)]
+    [TestCase(GameState.Title, GameState.Cleared)]
+    [TestCase(GameState.Paused, GameState.Cleared)]
+    [TestCase(GameState.Cleared, GameState.Paused)]
+        [TestCase(GameState.Playing, GameState.Playing)]
     public void IllegalTransition_IsRejectedAndStateUnchanged(GameState from, GameState to)
     {
         var machine = Reach(from);
